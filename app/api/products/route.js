@@ -4,7 +4,7 @@ const prisma = new PrismaClient();
 export async function GET(req) {
   const { searchParams } = new URL(req.url);
   const page = parseInt(searchParams.get("page") || "1");
-  const limit = 6; // items per page
+  const limit = 8; // items per page
   const skip = (page - 1) * limit;
 
   const [products, total] = await Promise.all([
